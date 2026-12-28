@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rossmann sales review · Hoi Chun Chen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#142e38;font:17px/1.55 Arial,sans-serif}main,nav,footer{width:min(1080px,91vw);margin:auto}
+nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}nav,footer{padding:24px 0;font-weight:bold;border-bottom:1px solid #c8d3cf}
+a{color:#006454;text-underline-offset:4px}nav a{text-decoration:none}header{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:58px 0}
+h1,h2{font:normal clamp(38px,4.6vw,66px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:16px 0 22px}h2{font-size:clamp(31px,3.6vw,48px)}h3{font-size:21px;margin:5px 0}p{max-width:76ch;margin:14px 0 20px}small,.num{font-size:13px;font-weight:bold;letter-spacing:.1em;color:#006454}
+.links{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-size:15px;font-weight:bold}.primary,button{padding:12px 18px;background:#005e54;color:white;border:0;border-radius:6px;text-decoration:none;font-weight:bold;cursor:pointer}
+figure{margin:0;background:#14343e;color:white;padding:26px;border-radius:12px}figure p{font-size:14px;color:#d7e4e2;margin:6px 0}svg{width:100%;display:block}figcaption{font-size:14px;color:#c8ded9}
+article{border-top:1px solid #b9c9c3;padding:38px 0}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #c8d3cf;padding:13px 10px}th{font-size:14px;background:#e6efea}td:first-child,th:first-child{text-align:left}.scroll,pre{overflow:auto}.note{font-size:15px;color:#486069}
+.step{display:grid;grid-template-columns:55px minmax(0,1fr);padding:25px 0;border-top:1px solid #d7ddd9}.num{padding-top:10px}summary{cursor:pointer;color:#005e54;font-weight:bold;padding:13px 0}details{margin-top:12px}pre{padding:20px;background:#102f3a;color:#eef6ef;font:14px/1.6 Menlo,monospace;border-radius:8px}button{font-size:14px}video,img{width:100%;display:block;margin:18px 0;border-radius:7px}video{background:#132f39;aspect-ratio:16/9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.grid p{font-size:16px}.grid h3{border-top:3px solid #197668;padding-top:15px}
+@media(max-width:800px){header,.grid{grid-template-columns:1fr;gap:25px}header{padding:35px 0}figure{padding:16px}.step{grid-template-columns:34px minmax(0,1fr)}nav{font-size:14px}.row{gap:12px}td,th{padding:10px 8px}}
+</style></head>
+<body><nav><a href="../#rossmann">← Hoi Chun Chen</a><div class="row"><a href="#forecast">Forecast</a><a href="#sql">SQL</a><a href="#demo">Video</a><a href="https://github.com/hoichengit/Portfolio-Guide/tree/main/docs/rossmann">GitHub ↗</a></div></nav>
+<main><header><div><small>ROSSMANN &nbsp; / &nbsp; MAY–JULY 2015</small>
+<h1>Three stores lost €204,782 in sales.</h1>
+<p>Where should operations look first? In May, customer counts per trading day fell at two stores. At the third, 12 days marked closed changed the picture.</p>
+<div class="links"><a class="primary" href="Rossmann.xlsx" download>Download Excel</a><a href="May.pdf">May brief</a><a href="June.pdf">June update</a></div></div>
+<figure><h3>What changed in May?</h3><p>Year-on-year sales change by driver, € thousands</p>
+<svg viewBox="0 0 450 254" role="img" aria-label="Traffic accounts for the largest decline at 57 and 169. Trading days explain the fall at 971."><g font-size="16" fill="#e1f2ed" text-anchor="end"><text x="50" y="32">Store</text><text x="158" y="32">Days open</text><text x="256" y="32">Traffic</text><text x="350" y="32">Spend</text><text x="445" y="32">Net</text><text x="50" y="80" font-weight="bold">57</text><text x="158" y="80" fill="#ffad93" font-size="19">-23.1</text><rect x="138.5878688" y="89" width="19.4121312" height="5" fill="#ffad93"/><text x="256" y="80" fill="#ffad93" font-size="19">-47.0</text><rect x="216.50677862831543" y="89" width="39.49322137168458" height="5" fill="#ffad93"/><text x="350" y="80" fill="#ffad93" font-size="19">-3.9</text><rect x="346.7411525716846" y="89" width="3.2588474283154145" height="5" fill="#ffad93"/><text x="445" y="80" fill="#fff" font-size="19">-74.0</text><text x="50" y="145" font-weight="bold">169</text><text x="158" y="145" fill="#ffad93" font-size="19">-16.5</text><rect x="144.1004864" y="154" width="13.899513600000002" height="5" fill="#ffad93"/><text x="256" y="145" fill="#ffad93" font-size="19">-45.0</text><rect x="218.23463313199267" y="154" width="37.76536686800732" height="5" fill="#ffad93"/><text x="350" y="145" fill="#ffad93" font-size="19">-5.0</text><rect x="345.75952046800734" y="154" width="4.240479531992683" height="5" fill="#ffad93"/><text x="445" y="145" fill="#fff" font-size="19">-66.6</text><text x="50" y="210" font-weight="bold">971</text><text x="158" y="210" fill="#ffad93" font-size="19">-91.2</text><rect x="81.3538304" y="219" width="76.6461696" height="5" fill="#ffad93"/><text x="256" y="210" fill="#70e1be" font-size="19">+6.3</text><rect x="250.68553664412218" y="219" width="5.31446335587782" height="5" fill="#70e1be"/><text x="350" y="210" fill="#70e1be" font-size="19">+20.7</text><rect x="332.6156137558778" y="219" width="17.384386244122183" height="5" fill="#70e1be"/><text x="445" y="210" fill="#fff" font-size="19">-64.2</text></g></svg>
+<figcaption>Traffic measures customers per open day. Spend measures sales per customer. Totals use unrounded values.</figcaption></figure></header>
+<article><small>01 &nbsp; / &nbsp; OPERATIONS</small><h2>Start with store 169.</h2>
+<p>In May, 680 of 933 comparable stores reported lower sales. Combined sales across those 933 fell 2.97%. At the three stores with the largest euro declines, sales fell 29.13% in total.</p>
+<div class="grid">
+<div><h3>169 · Check customer counts</h3><p>Daily customers fell from 766 to 585 in May. In July the store traded an extra day but still recorded €82,467 less than a year earlier. Ask the manager to check transaction counts and local trading changes.</p></div>
+<div><h3>57 · Check trading days</h3><p>July sales rose €13,523 with three extra days open. Fewer customers per open day still accounted for a €19,644 drag on sales. Check weekday patterns before concluding the store has recovered.</p></div>
+<div><h3>971 · Confirm the closure</h3><p>The store was marked closed from 3 to 14 May. Higher daily traffic and spend offset €27,022 of the calendar gap. The 15th was marked open with zero sales. Check the trading log for that day.</p></div>
+</div></article>
+
+<article id="forecast"><small>02 &nbsp; / &nbsp; FORECAST ACCURACY</small><h2>Did the June update help?</h2>
+<p>Updating July’s forecast raised it by €4,911. The weighted absolute error fell by 0.72 percentage points. Last year’s sales still gave a closer July forecast at two of the three stores.</p>
+<div class="scroll"><table><thead><tr><th>Forecast date</th><th>Target</th><th>Rolling forecast</th><th>Actual</th><th>Rolling WAPE</th><th>Prior year WAPE</th></tr></thead><tbody><tr><td>May</td><td>June</td><td>€554,773</td><td>€610,902</td><td>9.19%</td><td>15.59%</td></tr><tr><td>May</td><td>July</td><td>€560,707</td><td>€640,027</td><td>19.25%</td><td>20.55%</td></tr><tr><td>June</td><td>July</td><td>€565,618</td><td>€640,027</td><td>18.53%</td><td>20.55%</td></tr></tbody></table></div>
+<p class="note">WAPE adds the absolute forecast misses at each store and divides by combined actual sales. Lower is better. These two months cover stores selected for large declines.</p>
+<details><summary>See July errors by store and the Excel model</summary>
+<div class="scroll"><table><tr><th>Store</th><th>July forecast at June close</th><th>July actual</th><th>Absolute miss</th><th>Prior year miss</th></tr><tr><td>57</td><td>€181,374</td><td>€241,583</td><td>€60,209</td><td>€13,523</td></tr><tr><td>169</td><td>€177,489</td><td>€155,383</td><td>€22,106</td><td>€82,467</td></tr><tr><td>971</td><td>€206,754</td><td>€243,061</td><td>€36,307</td><td>€35,519</td></tr></table></div>
+<p>Store 169 accounts for the entire improvement against the prior year benchmark. Keep both methods under review. The benchmark came closer to combined July sales because errors offset.</p>
+<img src="excel.png" loading="lazy" alt="Excel review with model selector and store comparisons"></details>
+<div class="links"><a href="errors.csv">Store errors</a><a href="monthly.csv">Monthly inputs</a><a href="https://github.com/hoichengit/Portfolio-Guide/blob/main/docs/rossmann/Log.md">Issue and update log</a></div></article>
+<article id="sql"><small>03 &nbsp; / &nbsp; REPRODUCE THE WORK</small><h2>From daily records to a forecast</h2>
+<p>The <a href="https://www.kaggle.com/competitions/rossmann-store-sales/data">Rossmann competition</a> provided daily sales and store information. I used <a href="https://www.kaggle.com/datasets/pratyushakar/rossmann-store-sales">the Kaggle copy</a> of train.csv and store.csv. Save both scripts in the same directory and run the Python importer with the folder containing both files. It executes the eleven SQLite steps below in order.</p>
+<pre>python3 run.py /path/to/extracted/files</pre>
+<div class="links"><a href="review.sql" download>All SQL</a><a href="run.py" download>Python importer</a><a href="https://github.com/hoichengit/Portfolio-Guide/tree/main/docs/rossmann">Source and results</a><button id="expand">Expand all SQL</button></div><br><section class="step"><span class="num">01</span><div><h3>Check the daily records</h3><p>I joined the 1,017,209 observations to 1,115 store IDs. Both unique indexes succeeded, every store matched and the join preserved total sales of €5,873,180,623. All 54 open days with zero sales remain in the data. Ask the data owner to verify them before treating zero as a closure.</p><a href="audit.csv" download>Download audit.csv</a><details open><summary>SQL for step 1</summary><button class="copy">Copy SQL</button><pre><code>-- 01. Audit the import before joining it to the store dimension.
+CREATE UNIQUE INDEX one_day ON daily(store, date);
+CREATE UNIQUE INDEX one_store ON stores(store);
+CREATE TABLE audit AS
+SELECT count(*) AS rows_loaded, count(DISTINCT d.store) AS stores_seen,
+       min(date) AS first_day, max(date) AS last_day,
+       sum(s.store IS NULL) AS missing_store,
+       sum(open=0 AND (sales&lt;&gt;0 OR customers&lt;&gt;0)) AS closed_activity,
+       sum(open=1 AND sales=0) AS open_zero,
+       sum(sales&gt;0 AND customers=0) AS missing_traffic,
+       sum(sales) AS total_sales
+FROM daily d LEFT JOIN stores s USING(store);</code></pre></details></div></section><section class="step"><span class="num">02</span><div><h3>Build one row per store and month</h3><p>I kept closed dates to distinguish missing reporting from zero trading. Days records the number of calendar rows. Open days counts the rows flagged open. Customers is the sum of reported daily counts. A shopper may appear on multiple days. The selected extract contains 57 store-months.</p><a href="monthly.csv" download>Download monthly.csv</a><details ><summary>SQL for step 2</summary><button class="copy">Copy SQL</button><pre><code>-- 02. Keep closed days in the calendar. Count promotions only on open days.
+CREATE TABLE months AS
+SELECT store, substr(date,1,7) AS month, count(*) AS days,
+       sum(open) AS open_days, sum(customers) AS customers, sum(sales) AS sales,
+       sum(open*promo) AS promo_days, sum(sales*promo) AS promo_sales,
+       sum(sales*(1-promo)) AS nonpromo_sales
+FROM daily WHERE date&gt;=&#x27;2014-01-01&#x27;
+GROUP BY store, substr(date,1,7);</code></pre></details></div></section><section class="step"><span class="num">03</span><div><h3>Choose sites before checking June</h3><p>I required all 516 dates from January 2014 through May 2015, with trading and customers in each month. I ranked the 933 eligible sites by the largest euro decline against May 2014. The three selected sites are exceptions and cannot represent the chain. June and July play no part in the ranking.</p><a href="ranking.csv" download>Download ranking.csv</a><details ><summary>SQL for step 3</summary><button class="copy">Copy SQL</button><pre><code>-- 03. Require complete daily coverage and trading in every month through May.
+CREATE TABLE ranking AS
+WITH eligible AS (
+  SELECT store FROM months WHERE month&lt;=&#x27;2015-05&#x27;
+  GROUP BY store HAVING sum(days)=516 AND min(open_days)&gt;0 AND min(customers)&gt;0
+)
+SELECT a.store, s.StoreType, s.Assortment, b.sales AS prior_sales,
+       a.sales AS current_sales, a.sales-b.sales AS change_eur
+FROM eligible e JOIN stores s USING(store)
+JOIN months a USING(store) JOIN months b USING(store)
+WHERE a.month=&#x27;2015-05&#x27; AND b.month=&#x27;2014-05&#x27;
+ORDER BY change_eur, a.store;
+CREATE TABLE selected AS
+SELECT store FROM ranking ORDER BY change_eur, store LIMIT 3;
+CREATE TABLE monthly AS
+SELECT m.* FROM months m JOIN selected USING(store) ORDER BY store, month;</code></pre></details></div></section><section class="step"><span class="num">04</span><div><h3>Explain the sales gap</h3><p>Sales equals days open × customers per open day × spend per customer. I changed each factor in that order, holding the remaining factors at last year’s rates. The sequence assigns interactions to the later steps. All nine comparisons reconcile to within one cent. The effects explain the arithmetic, not the underlying cause.</p><a href="bridge.csv" download>Download bridge.csv</a><details ><summary>SQL for step 4</summary><button class="copy">Copy SQL</button><pre><code>-- 04. Sequential bridge in euros. Change days, then daily customers, then spend.
+CREATE TABLE bridge AS
+WITH pairs AS (
+ SELECT a.store,a.month,a.sales-b.sales AS delta,
+        (a.open_days-b.open_days)*1.0*b.sales/b.open_days AS calendar_effect,
+        (a.customers-a.open_days*1.0*b.customers/b.open_days)
+            *b.sales/b.customers AS traffic_effect,
+        a.sales-a.customers*1.0*b.sales/b.customers AS spend_effect
+ FROM monthly a JOIN monthly b
+ ON a.store=b.store AND b.month=strftime(&#x27;%Y-%m&#x27;,a.month||&#x27;-01&#x27;,&#x27;-1 year&#x27;)
+ WHERE a.month&gt;=&#x27;2015-05&#x27;
+)
+SELECT *, delta-calendar_effect-traffic_effect-spend_effect AS residual
+FROM pairs ORDER BY month,store;</code></pre></details></div></section><section class="step"><span class="num">05</span><div><h3>Compare similar promotion days</h3><p>For January to May 2015 I paired open days in the same store, month and weekday, excluding state and school holidays. I retained only groups with both types of day and weighted both means by promotional days. At 57, 52 matched promotion days averaged €11,224 against €7,385 on comparable ordinary days. Timing and product mix could explain some of that gap. No campaign costs or causal return can be inferred.</p><a href="promo.csv" download>Download promo.csv</a><details ><summary>SQL for step 5</summary><button class="copy">Copy SQL</button><pre><code>-- 05. Pair promotion and ordinary days within store, month and weekday.
+-- Drop school and state holidays. Weight matched cells by promotion days.
+CREATE TABLE promo AS
+WITH cells AS (
+ SELECT store, substr(date,1,7) AS month, DayOfWeek,
+        sum(promo) AS n, avg(CASE WHEN promo=1 THEN sales END) AS promoted,
+        avg(CASE WHEN promo=0 THEN sales END) AS ordinary
+ FROM daily JOIN selected USING(store)
+ WHERE date BETWEEN &#x27;2015-01-01&#x27; AND &#x27;2015-05-31&#x27;
+   AND open=1 AND StateHoliday=&#x27;0&#x27; AND SchoolHoliday=0
+ GROUP BY store,substr(date,1,7),DayOfWeek
+ HAVING min(promo)=0 AND max(promo)=1
+)
+SELECT store,count(*) AS matched_groups,sum(n) AS promo_days,
+       sum(n*promoted)/sum(n) AS promo_daily,
+       sum(n*ordinary)/sum(n) AS comparable_daily
+FROM cells GROUP BY store ORDER BY store;</code></pre></details></div></section><section class="step"><span class="num">06</span><div><h3>Save two dated forecasts</h3><p>At the May close I multiplied last year’s June and July sales by March–May 2015 sales divided by March–May 2014 sales, separately for each site. At the June close I switched to April–June to revise July. I kept both forecasts and the same-month prior-year benchmark. Future customer counts, promotions and opening status never enter these estimates.</p><a href="forecasts.csv" download>Download forecasts.csv</a><details ><summary>SQL for step 6</summary><button class="copy">Copy SQL</button><pre><code>-- 06. Fix each forecast before reading outcomes. The target month belongs to last year.
+CREATE TABLE forecasts AS
+WITH horizon(origin,target) AS (
+ VALUES (&#x27;2015-05&#x27;,&#x27;2015-06&#x27;),(&#x27;2015-05&#x27;,&#x27;2015-07&#x27;),(&#x27;2015-06&#x27;,&#x27;2015-07&#x27;)
+), trend AS (
+ SELECT a.store,h.origin,h.target,sum(a.sales) AS recent,sum(b.sales) AS prior
+ FROM horizon h JOIN monthly a
+   ON a.month BETWEEN strftime(&#x27;%Y-%m&#x27;,h.origin||&#x27;-01&#x27;,&#x27;-2 months&#x27;) AND h.origin
+ JOIN monthly b ON b.store=a.store
+   AND b.month=strftime(&#x27;%Y-%m&#x27;,a.month||&#x27;-01&#x27;,&#x27;-1 year&#x27;)
+ GROUP BY a.store,h.origin,h.target HAVING count(*)=3 AND sum(b.sales)&gt;0
+)
+SELECT t.*,p.sales AS baseline,p.sales*1.0*t.recent/t.prior AS rolling
+FROM trend t JOIN monthly p ON p.store=t.store
+ AND p.month=strftime(&#x27;%Y-%m&#x27;,t.target||&#x27;-01&#x27;,&#x27;-1 year&#x27;)
+ORDER BY t.origin,t.target,t.store;</code></pre></details></div></section><section class="step"><span class="num">07</span><div><h3>Compare forecasts with recorded sales</h3><p>I measured weighted absolute percentage error (WAPE) by summing the absolute store misses and dividing by total observed sales. In June the forecast fell short at all three sites. In July the update cut WAPE from 19.25% to 18.53%. The improvement over the 20.55% benchmark came from 169 alone. More periods and a broader sample are needed before changing the forecasting method across the chain.</p><a href="score.csv" download>Download score.csv</a><details ><summary>SQL for step 7</summary><button class="copy">Copy SQL</button><pre><code>-- 07. Score without letting positive and negative misses cancel each other.
+CREATE TABLE errors AS
+SELECT f.*,a.sales AS observed, a.sales-f.rolling AS variance,
+       abs(a.sales-f.rolling) AS rolling_error,
+       abs(a.sales-f.baseline) AS baseline_error
+FROM forecasts f JOIN monthly a ON a.store=f.store AND a.month=f.target
+ORDER BY f.origin,f.target,f.store;
+CREATE TABLE score AS
+SELECT origin,target,sum(observed) AS actual,sum(rolling) AS forecast,
+       sum(rolling_error)/sum(observed) AS rolling_wape,
+       sum(baseline_error)*1.0/sum(observed) AS baseline_wape
+FROM errors GROUP BY origin,target ORDER BY origin,target;</code></pre></details></div></section><section class="step"><span class="num">08</span><div><h3>Reconcile the export</h3><p>I independently totalled source days, sales, customers and open flags for each selected store. All differences against the monthly export are zero. Sales on promotion and ordinary days also add back to total sales. The workbook uses these monthly records as inputs.</p><a href="controls.csv" download>Download controls.csv</a><details ><summary>SQL for step 8</summary><button class="copy">Copy SQL</button><pre><code>-- 08. Reconcile the three-store totals independently to daily inputs.
+CREATE TABLE controls AS
+SELECT d.store,count(*)-m.days AS day_gap,sum(d.sales)-m.sales AS sales_gap,
+       sum(d.customers)-m.customers AS customer_gap,
+       sum(d.open)-m.open_days AS open_gap,
+       m.sales-m.split AS promo_gap
+FROM daily d JOIN (
+ SELECT store,sum(days) AS days,sum(sales) AS sales,sum(customers) AS customers,
+        sum(open_days) AS open_days,sum(promo_sales+nonpromo_sales) AS split
+ FROM monthly GROUP BY store
+) m USING(store)
+WHERE d.date&gt;=&#x27;2014-01-01&#x27; GROUP BY d.store ORDER BY d.store;</code></pre></details></div></section><section class="step"><span class="num">09</span><div><h3>Investigate the closure at 971</h3><p>A second pass over the daily records found 12 consecutive dates marked closed from 3 to 14 May, including weekends. Ask operations for the closure log. This explains the calendar difference without assuming a refurbishment or attributing the decline to customers leaving.</p><a href="closures.csv" download>Download closures.csv</a><details ><summary>SQL for step 9</summary><button class="copy">Copy SQL</button><pre><code>-- 09. Find consecutive closure spells in May. The dates do not explain the reason.
+CREATE TABLE closures AS
+WITH shut AS (
+ SELECT store,date,julianday(date)-row_number() OVER
+        (PARTITION BY store ORDER BY date) AS spell
+ FROM daily JOIN selected USING(store)
+ WHERE date BETWEEN &#x27;2015-05-01&#x27; AND &#x27;2015-05-31&#x27; AND open=0
+)
+SELECT store,min(date) AS first_date,max(date) AS last_date,count(*) AS days_closed
+FROM shut GROUP BY store,spell ORDER BY days_closed DESC,store,first_date;</code></pre></details></div></section><section class="step"><span class="num">10</span><div><h3>Check the broader context</h3><p>Of the 933 eligible stores, 680 reported lower sales. Combined sales fell from €164,450,752 to €159,560,512, down 2.97%. The three selected stores fell 29.13% together. Ranking by euros gives larger stores more weight. A percentage ranking would answer a different question.</p><a href="context.csv" download>Download context.csv</a><details ><summary>SQL for step 10</summary><button class="copy">Copy SQL</button><pre><code>-- 10. Compare the cohort with all eligible stores, including stores with gains.
+CREATE TABLE context AS
+SELECT count(*) AS eligible,sum(change_eur&lt;0) AS declining,
+       sum(current_sales) AS may_sales,sum(prior_sales) AS last_may,
+       sum(change_eur) AS net_change FROM ranking;</code></pre></details></div></section><section class="step"><span class="num">11</span><div><h3>Trace the first day marked open</h3><p>On 15 May 2015 store 971 was marked open with no sales and no customers. On 16 May it recorded €10,009 from 1,177 customers. Retaining the 15th puts 14 days in the May denominator, so the 14,944 customers average 1,067 per open day. Verify the trading log before changing this rate. Store 57 also has a flagged day on 1 July 2014, in the benchmark period.</p><a href="exceptions.csv" download>Download exceptions.csv</a><details ><summary>SQL for step 11</summary><button class="copy">Copy SQL</button><pre><code>-- 11. Trace open days with zero sales to the source and inspect the next day.
+CREATE TABLE exceptions AS
+SELECT d.store,d.date,d.open,d.sales,d.customers,n.date AS next_date,
+       n.open AS next_open,n.sales AS next_sales,n.customers AS next_customers
+FROM daily d JOIN selected s ON d.store=s.store
+LEFT JOIN daily n ON n.store=d.store AND n.date=date(d.date,&#x27;+1 day&#x27;)
+WHERE d.open=1 AND d.sales=0 AND d.date&gt;=&#x27;2014-01-01&#x27;
+ORDER BY d.date;</code></pre></details></div></section></article>
+<article id="demo"><small>04 &nbsp; / &nbsp; FIVE-MINUTE WALKTHROUGH</small><h2>Follow the monthly review</h2>
+<video controls preload="none" poster="preview.png" src="walkthrough.mp4"></video><a href="transcript.txt">English transcript</a> · Synthetic English narration
+<p class="note">Independent historical case study by Hoi Chun Chen. Sales are shown in euros. The source does not contain the cost, internal budget or experiment data needed to estimate profit or promotional returns.</p></article>
+</main><footer><a href="../#rossmann">Portfolio</a><a href="#">Back to top ↑</a></footer>
+<script>
+const exp=document.querySelector('#expand')
+exp.onclick=()=>{const on=exp.textContent.startsWith('Expand');document.querySelectorAll('.step details').forEach(d=>d.open=on);exp.textContent=on?'Collapse all SQL':'Expand all SQL'}
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{let code=b.nextElementSibling.querySelector('code');try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied'}catch{window.getSelection().selectAllChildren(code);b.textContent='Selected · Ctrl/Cmd + C'}setTimeout(()=>b.textContent='Copy SQL',2200)})
+</script></body></html>

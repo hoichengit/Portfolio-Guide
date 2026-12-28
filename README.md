@@ -10,6 +10,7 @@ Browse projects by skill, see real dashboard previews, and open the supporting E
 
 | Start here | Business question | Skills demonstrated |
 |---|---|---|
+| [Rossmann](https://hoichengit.github.io/Portfolio-Guide/rossmann/) | Which stores should operations investigate first? | [SQL walkthrough](docs/rossmann/), [Excel forecast](docs/rossmann/Rossmann.xlsx), [monthly reporting](docs/rossmann/June.pdf) |
 | [Pets & More](https://github.com/hoichengit/Portfolio-Guide/tree/codex/pets-more) | What is behind the budget gap? | Variance analysis, forecasting, cash planning |
 | [NIKE valuation](https://github.com/hoichengit/Portfolio-Guide/tree/codex/nike-valuation) | What must margin recovery deliver? | Linked forecasts, DCF, sensitivity analysis |
 | [WideWorldImporters](https://github.com/hoichengit/Portfolio-Guide/tree/codex/wwi-financial-analysis) | Do sales, profit and cash tell the same story? | SQL reconciliation, working capital, Power BI |

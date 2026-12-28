@@ -1,0 +1,49 @@
+ROSSMANN   /   Store performance and rolling sales forecast
+Five-minute walkthrough with synthetic narration (Daniel, macOS).
+Amounts in EUR. Computations use unrounded values.
+
+00:00   Which stores need attention?
+In May twenty fifteen, three Rossmann stores lost over two hundred thousand euros in sales compared with the previous May. What should an operations manager investigate first? I'll show how one apparent demand problem looks different once we account for trading days.
+
+00:20   Start with the daily records
+The source is Rossmann's sales forecasting competition on Kaggle. Each record describes a single store on a particular date. The files include daily customer counts, opening status and promotions. Product costs and marketing spend are missing, so the analysis stops at sales.
+
+00:40   Check the join before adding sales
+In S Q L, a unique index on store and date catches duplicate observations. A second index checks the store lookup. Every daily record matched a store. Fifty four open days recorded zero sales. I kept those observations and flagged them for review.
+
+01:00   Which stores qualify?
+To compare May fairly, I required complete daily coverage from January twenty fourteen through May twenty fifteen, including closed days. Nine hundred and thirty three stores qualified. I ranked declines in euros to focus the review on the largest amounts at stake.
+
+01:20   Three declines, different explanations
+Store fifty seven had the biggest fall, at seventy four thousand euros. The other two each lost more than sixty thousand. The ranking sets priorities for investigation. Selecting the worst declines also means these stores cannot represent typical performance across the chain.
+
+01:40   Separate three drivers
+Sales equal open days times customers per open day times spending per customer. Each ratio uses monthly totals. Starting with last May, I change one factor at a time. The three effects add back to the sales change. Their allocation depends on the order.
+
+02:00   Store 57 lost daily traffic
+Store fifty seven opened two fewer days. At last year's daily sales, that explains about twenty three thousand euros of the decline. Customers per open day fell from roughly one thousand and seventy one to eight hundred and eighty two. That change accounts for another forty seven thousand euros.
+
+02:20   Store 169 needs a traffic review
+At store one sixty nine, customers per open day fell from seven hundred and sixty six to five hundred and eighty five. I would ask the manager to compare opening hours and customer counts on matching weekdays. Sales alone cannot identify what changed locally.
+
+02:40   Store 971 traded for only 14 days
+Store nine seventy one lost eleven open days. At last year's sales rate, that alone would have cost over ninety one thousand euros. Both daily traffic and spending per customer rose. Check the closure dates first. Running a promotion would need a separate business case.
+
+03:00   Freeze the May forecast
+For each store, the benchmark is last year's sales for the target month. A second method adjusts that figure for the recent trend. Divide March through May sales by last year's matching total. Apply that ratio to last June and July. Freeze both forecasts before checking actuals.
+
+03:20   Compare June with the forecast
+June sales reached six hundred and ten thousand nine hundred and two euros. The adjusted forecast came in low at every store. The three stores beat that forecast by about fifty six thousand euros combined. Store nine seventy one reopened more often than in May.
+
+03:40   Measure the misses by store
+Positive and negative errors can cancel out. To avoid that, add absolute errors by store and divide by total actual sales. On that measure the adjusted forecast beat last year's benchmark in June. One month across three selected stores offers limited evidence.
+
+04:00   Update July using June results
+Now shift the three month window forward to April through June. Recalculate the growth ratio and update July, keeping the first estimate intact. The revised July total rises by less than five thousand euros. The unusual May trading pattern still influences that estimate.
+
+04:20   Check the July result
+In July, the revised method missed by eighteen and a half percent. The prior year benchmark missed by just over twenty percent. The benchmark came closer in total euros because errors offset. The adjusted method still performed better across individual stores on the combined absolute measure.
+
+04:40   What should operations do next?
+Prioritise store one sixty nine. Its daily customer count stayed below last year through July. Check traffic at fifty seven even though monthly sales recovered. At nine seventy one, confirm why trading days fell in May. Track the next close using both forecasts, and keep every prior estimate available for review.
+
